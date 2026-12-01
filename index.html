@@ -178,6 +178,11 @@
     .scs-day { padding: 1.1rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); }
     .scs-day-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
     .scs-day-desc { font-size: 0.82rem; color: rgba(255,255,255,0.58); line-height: 1.5; }
+    @media (max-width: 600px) {
+  #schedule .section-inner > div[style*="grid"] {
+    grid-template-columns: 1fr !important;
+  }
+}
 
     /* COMPETITIONS */
     #competitions { background: var(--black); }
@@ -761,19 +766,21 @@
 <section id="schedule">
   <div class="section-inner">
     <div class="section-header">
-      
       <h2 class="section-title">The <em>Schedule</em></h2>
       <div class="section-line"></div>
     </div>
-    <div class="schedule-coming-soon">
-      <div class="scs-icon">🎵</div>
-      <h3>Full Schedule Coming Soon!</h3>
-      <p>You can expect amazing DJs spinning the best blues dance music, useful social blues dance classes for all levels, and plenty of time built in to eat, rest, and explore Hanoi.</p>
-      <a href="https://www.instagram.com/hanoibluesexperience/" target="_blank" rel="noopener" class="scs-ig-link">Follow us on Instagram to keep track of all our announcements →</a>
-      <div class="scs-days">
-        <div class="scs-day"><div class="scs-day-label">Thursday · Jan 21</div><div class="scs-day-desc">Opening Social Night · Dancing until 2am</div></div>
-        <div class="scs-day"><div class="scs-day-label">Saturday · Jan 23</div><div class="scs-day-desc">Workshops · Competitions · Evening Social</div></div>
-        <div class="scs-day"><div class="scs-day-label">Sunday · Jan 24</div><div class="scs-day-desc">Private Lessons · Closing Social Night</div></div>
+    <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 900px; margin: 0 auto;">
+      <div>
+        <img src="schedule_fri.jpg" alt="Friday January 22 Schedule" style="width:100%; display:block; border:1px solid rgba(255,255,255,0.1);" />
+      </div>
+      <div>
+        <img src="schedule_sat_day.jpg" alt="Saturday January 23 Schedule" style="width:100%; display:block; border:1px solid rgba(255,255,255,0.1);" />
+      </div>
+      <div>
+        <img src="schedule_sat_night.jpg" alt="Saturday January 23 Evening Schedule" style="width:100%; display:block; border:1px solid rgba(255,255,255,0.1);" />
+      </div>
+      <div>
+        <img src="schedule_sun.jpg" alt="Sunday January 24 Schedule" style="width:100%; display:block; border:1px solid rgba(255,255,255,0.1);" />
       </div>
     </div>
   </div>
