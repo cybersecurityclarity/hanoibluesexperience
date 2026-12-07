@@ -178,11 +178,6 @@
     .scs-day { padding: 1.1rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); }
     .scs-day-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
     .scs-day-desc { font-size: 0.82rem; color: rgba(255,255,255,0.58); line-height: 1.5; }
-    @media (max-width: 600px) {
-  #schedule .section-inner > div[style*="grid"] {
-    grid-template-columns: 1fr !important;
-  }
-}
 
     /* COMPETITIONS */
     #competitions { background: var(--black); }
@@ -344,6 +339,30 @@
     @media (max-width: 480px) {
       .preparty-details { grid-template-columns: 1fr; }
     }
+
+    /* CLASS DESCRIPTIONS */
+    #classes { background: var(--black); }
+    .classes-day-block { margin-bottom: 3rem; }
+    .classes-day-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--red); }
+    .classes-day-label { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); }
+    .classes-day-date { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); background: rgba(255,205,0,0.1); border: 1px solid rgba(255,205,0,0.25); padding: 0.25rem 0.65rem; border-radius: 2px; white-space: nowrap; }
+    .classes-venue-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .classes-venue-col { }
+    .classes-venue-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); background: rgba(218,37,29,0.08); border: 1px solid rgba(218,37,29,0.2); padding: 0.5rem 0.9rem; margin-bottom: 1rem; }
+    .class-row { display: grid; grid-template-columns: 100px 1fr; gap: 0; border: 1px solid rgba(255,255,255,0.07); margin-bottom: 0.6rem; overflow: hidden; transition: border-color 0.2s; }
+    .class-row:hover { border-color: rgba(218,37,29,0.3); }
+    .class-time { background: rgba(218,37,29,0.12); border-right: 1px solid rgba(255,255,255,0.08); padding: 0.75rem 0.6rem; font-size: 0.7rem; font-weight: 700; color: var(--gold); text-align: center; display: flex; align-items: center; justify-content: center; line-height: 1.3; }
+    .class-body { padding: 0.75rem 1rem; }
+    .class-title { font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.25rem; line-height: 1.3; }
+    .class-instructor { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin-bottom: 0.4rem; }
+    .class-desc { font-size: 0.78rem; color: rgba(255,255,255,0.58); line-height: 1.55; max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .class-desc.open { max-height: 500px; }
+    .class-toggle { background: none; border: none; color: var(--gold); font-size: 0.7rem; font-weight: 700; cursor: pointer; padding: 0.3rem 0 0; font-family: Arial, Helvetica, sans-serif; display: block; }
+    .class-toggle:hover { text-decoration: underline; }
+    .class-break { padding: 0.5rem 1rem; background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.08); margin-bottom: 0.6rem; font-size: 0.72rem; color: var(--text-muted); font-style: italic; }
+    @media (max-width: 768px) {
+      .classes-venue-cols { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -368,25 +387,33 @@
       <span style="font-family:Arial,Helvetica,sans-serif;font-size:0.88rem;font-weight:700;color:var(--gold);white-space:nowrap;">HBX <span style="color:var(--red);">-</span> Hanoi Blues Experience</span>
     </a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="https://register.hanoibluesexperience.com/" class="nav-cta" target="_blank" rel="noopener">Sold out - Sign up for Waitlist</a></li>
+      <li><a href="https://register.hanoibluesexperience.com/" class="nav-cta" target="_blank" rel="noopener">Register Here</a></li>
       <li><a href="#home">Home</a></li>
-      <li><a href="#venues">Venues & Hotels</a></li>
+      <li><a href="#registration">Passes</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#preparty">Pre-Party</a></li>
-      <li><a href="#schedule">Schedule</a></li>
       <li><a href="#people">Artists</a></li>
-      <li><a href="#competitions">Competitions</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#competitions">Comps</a></li>
+      <li><a href="#venues">Venues</a></li>
+      <li><a href="#classes">Classes</a></li>
+      <li><a href="#playlists">DJ Playlists</a></li>
     </ul>
     <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMobileMenu()">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-mobile" id="mobileMenu">
-      <a href="https://register.hanoibluesexperience.com/" target="_blank" rel="noopener" class="mob-cta" onclick="closeMobileMenu()">Sold out - Sign up for Waitlist!</a>
+      <a href="https://register.hanoibluesexperience.com/" target="_blank" rel="noopener" class="mob-cta" onclick="closeMobileMenu()">Register Here</a>
       <a href="#home" onclick="closeMobileMenu()">Home</a>
-      <a href="#venues" onclick="closeMobileMenu()">Venues & Hotels</a>
-      <a href="#schedule" onclick="closeMobileMenu()">Schedule</a>
+      <a href="#registration" onclick="closeMobileMenu()">Passes</a>
+      <a href="#about" onclick="closeMobileMenu()">About</a>
       <a href="#preparty" onclick="closeMobileMenu()">Pre-Party</a>
       <a href="#people" onclick="closeMobileMenu()">Artists</a>
+      <a href="#schedule" onclick="closeMobileMenu()">Schedule</a>
       <a href="#competitions" onclick="closeMobileMenu()">Competitions</a>
+      <a href="#venues" onclick="closeMobileMenu()">Venues</a>
+      <a href="#classes" onclick="closeMobileMenu()">Classes</a>
+      <a href="#playlists" onclick="closeMobileMenu()">DJ Playlists</a>
     </div>
   </nav>
 </div>
@@ -423,7 +450,7 @@
         <div class="hero-stat"><div class="num">2</div><div class="label">Venues</div></div>
       </div>
       <div class="hero-actions">
-        <a href="https://register.hanoibluesexperience.com/" target="_blank" rel="noopener" class="btn-reg-opens">Sold out - Sign up for Waitlist</a>
+        <a href="https://register.hanoibluesexperience.com/" target="_blank" rel="noopener" class="btn-reg-opens">Register Here</a>
         <a href="#about" class="btn-secondary">Learn More</a>
       </div>
     </div>
@@ -442,10 +469,114 @@
   <div class="scroll-hint">Scroll</div>
 </section>
 
-<!-- PRIVATE LESSONS -->
-    <div class="privates-note">
-      <h4>🎓 Level Up with Private Lessons</h4>
-      <p>Private lessons are one of the best ways to improve your dancing so we encourage you to book with our special guests. More info about private lessons coming soon!</p>
+<!-- REGISTRATION -->
+<section id="registration">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-title">Get Your <em>Pass</em></h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">All prices in Vietnamese Dong (VND). Register early to save!</p>
+    </div>
+    <div class="pricing-table-wrap">
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>Pass Type</th>
+            <th>Super Early Bird<br><span style="font-size:0.68rem;font-weight:400;opacity:0.85;">Group min. 6 dancers</span></th>
+            <th>Early Bird</th>
+            <th>Regular</th>
+            <th>At the Door</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="deadline-row">
+            <td style="color:var(--gold);font-weight:700;font-size:0.8rem;letter-spacing:0.05em;">📅 Registration Deadline</td>
+            <td style="color:var(--gold);font-weight:700;">August 10th</td>
+            <td style="color:var(--gold);font-weight:700;">September 11th</td>
+            <td class="dash-cell">—</td>
+            <td class="dash-cell">—</td>
+          </tr>
+          <tr>
+            <td>Full Weekend Pass</td>
+            <td class="price-cell">2,625,000 VND<br><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">~$101 USD</span></td>
+            <td class="price-cell">2,975,000 VND<br><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">~$114 USD</span></td>
+            <td class="price-cell">3,500,000 VND<br><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">~$135 USD</span></td>
+            <td class="price-cell">4,000,000 VND<br><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">~$156 USD</span></td>
+          </tr>
+          <tr>
+            <td>Party Pass</td>
+            <td class="dash-cell">—</td>
+            <td class="price-cell">1,800,000 VND<br><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">~$77 USD</span></td>
+            <td class="price-cell">2,000,000 VND<br><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">~$67 USD</span></td>
+            <td class="price-cell">2,500,000 VND<br><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">~$96 USD</span></td>
+          </tr>
+          <tr>
+            <td>Single Night</td>
+            <td class="dash-cell">—</td>
+            <td class="dash-cell">—</td>
+            <td class="price-cell">1,000,000 VND<br><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">~$38 USD</span></td>
+            <td class="price-cell">1,300,000 VND<br><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">~$50 USD</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pricing-note">* Super Early Bird pricing requires a group of minimum 6 dancers. Competition entry is priced separately.</p>
+    <div class="reg-opens-center">
+      <a href="https://register.hanoibluesexperience.com/" target="_blank" rel="noopener" class="btn-reg-opens">🗓 Register Here</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">Our Story</span>
+      <h2 class="section-title">What Is <em>HBX?</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="about-intro">HBX 2027 is a blues dance workshop weekend with blues dance classes and competitions all in the name of the blues dance community in the heart of Hanoi.</p>
+    <div class="about-boxes">
+      <div class="about-box">
+        <span class="box-icon">🌍</span>
+        <h4>World-Class Talent</h4>
+        <p>3 of the best blues dance instructors in the world</p>
+      </div>
+      <div class="about-box">
+        <span class="box-icon">🎶</span>
+        <h4>Top-Tier Music</h4>
+        <p>6 amazing DJs from all over Asia spinning the finest blues tunes</p>
+      </div>
+      <div class="about-box">
+        <span class="box-icon">🏆</span>
+        <h4>4 Competitions</h4>
+        <p>Exciting battles to inspire dancers and celebrate the joy of blues dancing</p>
+      </div>
+      <div class="about-box">
+        <span class="box-icon">💃</span>
+        <h4>Social Dancing Until 2AM</h4>
+        <p>Three nights of non-stop dancing in a vibrant, welcoming space</p>
+      </div>
+      <div class="about-box">
+        <span class="box-icon">🍽️</span>
+        <h4>Community Dinners</h4>
+        <p>Shared meals to connect with dancers from across Asia</p>
+      </div>
+      <div class="about-box">
+        <span class="box-icon">📚</span>
+        <h4>2 Lunch &amp; Learns</h4>
+        <p>Bring your lunch and learn from top instructors about blues</p>
+      </div>
+      <div class="about-box">
+        <span class="box-icon">🤝</span>
+        <h4>Attendee-Focused</h4>
+        <p>A team dedicated to making sure you have an unforgettable experience</p>
+      </div>
+      <div class="about-box">
+        <span class="box-icon">🌟</span>
+        <h4>Beginner-Friendly</h4>
+        <p>Open to all levels, no experience needed, just a love for dance</p>
+      </div>
     </div>
   </div>
 </section>
@@ -507,7 +638,7 @@
   <div class="section-inner">
     <div class="section-header">
       
-      <h2 class="section-title">Artists, <em>DJs &amp; Special Guests</em></h2>
+      <h2 class="section-title">Artists, <em>DJs &amp; Guests</em></h2>
       <div class="section-line"></div>
       <p class="section-subtitle">We are very blessed to have an international line up of instructors, DJs and special guests from all over the world for an unforgettable weekend!</p>
     </div>
@@ -580,6 +711,7 @@
           <div class="dj-photo"><img src="viva.jpg" alt="Viva Lin" style="object-position:center center;" /></div>
           <div class="dj-info">
             <div class="dj-name">Viva Lin</div>
+            <div class="dj-flag">🇹🇼</div>
             <div class="dj-origin">Taiwan</div>
             <div class="dj-role">Competition DJ</div>
           </div>
@@ -588,6 +720,7 @@
           <div class="dj-photo"><img src="xuan.jpg" alt="Xuan" style="object-position:center top;" /></div>
           <div class="dj-info">
             <div class="dj-name">Xuan</div>
+            <div class="dj-flag">🇨🇳</div>
             <div class="dj-origin">China</div>
             <div class="dj-role">DJ</div>
           </div>
@@ -596,6 +729,7 @@
           <div class="dj-photo"><img src="raj.jpg" alt="Raj" style="object-position:center top;" /></div>
           <div class="dj-info">
             <div class="dj-name">Raj</div>
+            <div class="dj-flag">🇲🇾</div>
             <div class="dj-origin">Malaysia</div>
             <div class="dj-role">DJ</div>
           </div>
@@ -604,6 +738,7 @@
           <div class="dj-photo"><img src="tune.jpg" alt="Tune" style="object-position:center 20%;" /></div>
           <div class="dj-info">
             <div class="dj-name">Tune</div>
+            <div class="dj-flag">🇹🇭</div>
             <div class="dj-origin">Thailand</div>
             <div class="dj-role">DJ</div>
           </div>
@@ -615,6 +750,7 @@
           <div class="dj-photo"><img src="lexy.jpg" alt="Lexy" style="object-position:center top;" /></div>
           <div class="dj-info">
             <div class="dj-name">Lexy</div>
+            <div class="dj-flag">🇻🇳</div>
             <div class="dj-origin">Vietnam</div>
             <div class="dj-role">DJ</div>
           </div>
@@ -623,6 +759,7 @@
           <div class="dj-photo"><img src="yaling.jpg" alt="Yaling" style="object-position:center top;" /></div>
           <div class="dj-info">
             <div class="dj-name">Yaling</div>
+            <div class="dj-flag">🇹🇼</div>
             <div class="dj-origin">Taiwan</div>
             <div class="dj-role">DJ</div>
           </div>
@@ -631,6 +768,7 @@
           <div class="dj-photo"><img src="mia.jpg" alt="Mia" style="object-position:center top;" /></div>
           <div class="dj-info">
             <div class="dj-name">Mia</div>
+            <div class="dj-flag">🇨🇳</div>
             <div class="dj-origin">China</div>
             <div class="dj-role">DJ</div>
           </div>
@@ -645,21 +783,19 @@
 <section id="schedule">
   <div class="section-inner">
     <div class="section-header">
+      
       <h2 class="section-title">The <em>Schedule</em></h2>
       <div class="section-line"></div>
     </div>
-    <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 900px; margin: 0 auto;">
-      <div>
-        <img src="schedule_fri.jpg" alt="Friday January 22 Schedule" style="width:100%; display:block; border:1px solid rgba(255,255,255,0.1);" />
-      </div>
-      <div>
-        <img src="schedule_sat_day.jpg" alt="Saturday January 23 Schedule" style="width:100%; display:block; border:1px solid rgba(255,255,255,0.1);" />
-      </div>
-      <div>
-        <img src="schedule_sat_night.jpg" alt="Saturday January 23 Evening Schedule" style="width:100%; display:block; border:1px solid rgba(255,255,255,0.1);" />
-      </div>
-      <div>
-        <img src="schedule_sun.jpg" alt="Sunday January 24 Schedule" style="width:100%; display:block; border:1px solid rgba(255,255,255,0.1);" />
+    <div class="schedule-coming-soon">
+      <div class="scs-icon">🎵</div>
+      <h3>Full Schedule Coming Soon!</h3>
+      <p>You can expect amazing DJs spinning the best blues dance music, useful social blues dance classes for all levels, and plenty of time built in to eat, rest, and explore Hanoi.</p>
+      <a href="https://www.instagram.com/hanoibluesexperience/" target="_blank" rel="noopener" class="scs-ig-link">Follow us on Instagram to keep track of all our announcements →</a>
+      <div class="scs-days">
+        <div class="scs-day"><div class="scs-day-label">Thursday · Jan 21</div><div class="scs-day-desc">Opening Social Night · Dancing until 2am</div></div>
+        <div class="scs-day"><div class="scs-day-label">Saturday · Jan 23</div><div class="scs-day-desc">Workshops · Competitions · Evening Social</div></div>
+        <div class="scs-day"><div class="scs-day-label">Sunday · Jan 24</div><div class="scs-day-desc">Private Lessons · Closing Social Night</div></div>
       </div>
     </div>
   </div>
@@ -674,22 +810,61 @@
       <div class="section-line"></div>
       <p class="section-subtitle">We have 4 competitions at HBX with 6 finalists per competition. Finals are 1.5 minute spotlight performances. Competition entry is priced separately from your event pass.</p>
     </div>
+    <!-- Prelims note -->
+    <div style="background:rgba(255,205,0,0.05);border:1px solid rgba(255,205,0,0.18);border-left:3px solid var(--gold);padding:1rem 1.4rem;margin-bottom:2rem;font-size:0.86rem;color:rgba(255,255,255,0.8);line-height:1.7;">
+      <strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;display:block;margin-bottom:0.4rem;">Prelims Format — All Competitions</strong>
+      3 heats per competition · Each heat: 3 songs at 1.5 minutes each · 6–8 finalists advance per competition
+    </div>
     <div class="comps-grid">
       <div class="comp-card">
-        <h3>Newcomer Mix &amp; Match <span style="color:var(--gold);font-size:0.85em;">FREE :)</span></h3>
-        <div class="comp-details"><strong>When:</strong> Friday Night<br><strong>Eligibility:</strong> Never finaled · Under 2 years experience<br><strong>Format:</strong> Mix &amp; Match<br><strong>Finals:</strong> 6 couples · 1.5 min spotlight</div>
+        <div class="comp-icon">🆕</div>
+        <h3>Newcomer Mix &amp; Match <span style="color:var(--gold);font-size:0.82em;">FREE :)</span></h3>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:0.8rem;">For dancers who have never finaled and have under 2 years of experience.</p>
+        <div class="comp-details">
+          <strong>When:</strong> Friday Night<br>
+          <strong>Eligibility:</strong> Never finaled · Under 2 years experience<br>
+          <strong>Finals Format:</strong><br>
+          No spotlights — dancers do a warm-up all-skate followed by 3 songs (1.5 min each) switching partners together as a group, then a final all-skate.<br>
+          <strong>Finalists:</strong> 6–8 couples
+        </div>
       </div>
       <div class="comp-card">
+        <div class="comp-icon">⚡</div>
         <h3>Open Fast Blues M&amp;M</h3>
-        <div class="comp-details"><strong>When:</strong> Friday Night<br><strong>Eligibility:</strong> Open to all<br><strong>Format:</strong> Mix &amp; Match<br><strong>Finals:</strong> 6 couples · 1.5 min spotlight</div>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:0.8rem;">High-energy mix &amp; match — open to all levels. Songs above 100 BPM.</p>
+        <div class="comp-details">
+          <strong>When:</strong> Friday Night<br>
+          <strong>Eligibility:</strong> Open to all<br>
+          <strong>Music:</strong> Above 100 BPM<br>
+          <strong>Finals Format:</strong><br>
+          Standard warm-up all-skate, then spotlights in <em>battle format</em> — 2 couples at a time on a 3-minute song. Halfway through each song the DJ calls a switch and partners swap on the spot. Finals close with a snowball all-skate where couples rotate and switch with each other.<br>
+          <strong>Finalists:</strong> 6–8 couples
+        </div>
       </div>
       <div class="comp-card">
-        <h3>Open Strictly</h3>
-        <div class="comp-details"><strong>When:</strong> Saturday Night<br><strong>Eligibility:</strong> Open to all<br><strong>Format:</strong> Strictly (fixed partner)<br><strong>Finals:</strong> 6 couples · 1.5 min spotlight</div>
+        <div class="comp-icon">🤝</div>
+        <h3>Open Strictly Blues</h3>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:0.8rem;">Showcase your connection with a fixed partner — open to all levels.</p>
+        <div class="comp-details">
+          <strong>When:</strong> Saturday Night<br>
+          <strong>Eligibility:</strong> Open to all<br>
+          <strong>Finals Format:</strong><br>
+          Standard competition format — warm-up all-skate, 1.5-minute individual spotlights, then a final all-skate.<br>
+          <strong>Finalists:</strong> 6–8 couples
+        </div>
       </div>
       <div class="comp-card">
+        <div class="comp-icon">🌊</div>
         <h3>Open Slow Blues M&amp;M</h3>
-        <div class="comp-details"><strong>When:</strong> Saturday Night<br><strong>Eligibility:</strong> Open to all<br><strong>Format:</strong> Mix &amp; Match<br><strong>Finals:</strong> 6 couples · 1.5 min spotlight</div>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:0.8rem;">Slow, soulful blues mix &amp; match — open to all levels. Songs below 70 BPM.</p>
+        <div class="comp-details">
+          <strong>When:</strong> Saturday Night<br>
+          <strong>Eligibility:</strong> Open to all<br>
+          <strong>Music:</strong> Below 70 BPM<br>
+          <strong>Finals Format:</strong><br>
+          Same as Fast M&amp;M — battle spotlights with 2 couples on a 3-minute song, mid-song partner switch on the DJ's call, closing snowball all-skate.<br>
+          <strong>Finalists:</strong> 6–8 couples
+        </div>
       </div>
     </div>
     <div class="judges-strip">
@@ -699,19 +874,18 @@
   </div>
 </section>
 
-<!-- VENUES & HOTELS -->
+<!-- VENUES -->
 <section id="venues">
   <div class="section-inner">
     <div class="section-header">
       <span class="section-tag">Where To Be</span>
-      <h2 class="section-title">Venues <em>&amp; Hotels</em></h2>
+      <h2 class="section-title">Our <em>Venues</em></h2>
       <div class="section-line"></div>
-    </div>
 
-    <!-- VENUES -->
-    <div class="venues-grid" style="grid-template-columns:repeat(3,1fr); margin-bottom: 4rem;">
+    </div>
+    <div class="venues-grid" style="grid-template-columns:repeat(3,1fr);">
       <div class="venue-card">
-        <div class="venue-img"><img src="blakes.jpg" alt="Blake's House of Jazz" /></div>
+        <div class="venue-img"><a href="https://maps.app.goo.gl/GSePqMp4MtQx5HUK7" target="_blank" rel="noopener"><img src="blakes.jpg" alt="Blake's House of Jazz" /></a></div>
         <div class="venue-body">
           <div class="venue-type">Thursday Pre-Party</div>
           <h3><a href="https://maps.app.goo.gl/GSePqMp4MtQx5HUK7" target="_blank" rel="noopener">Blake's House of Jazz</a></h3>
@@ -720,7 +894,7 @@
         </div>
       </div>
       <div class="venue-card">
-        <div class="venue-img"><img src="latin_soul.jpg" alt="Latin Soul Hanoi" /></div>
+        <div class="venue-img"><a href="https://maps.app.goo.gl/odoecbCgzt5k4g6D9" target="_blank" rel="noopener"><img src="latin_soul.jpg" alt="Latin Soul Hanoi" /></a></div>
         <div class="venue-body">
           <div class="venue-type">Friday, Saturday &amp; Sunday Party</div>
           <h3><a href="https://maps.app.goo.gl/odoecbCgzt5k4g6D9" target="_blank" rel="noopener">Latin Soul — 7th Floor</a></h3>
@@ -729,7 +903,7 @@
         </div>
       </div>
       <div class="venue-card">
-        <div class="venue-img"><img src="latin_soul.jpg" alt="Dance More Studio" /></div>
+        <div class="venue-img"><a href="https://maps.app.goo.gl/odoecbCgzt5k4g6D9" target="_blank" rel="noopener"><img src="Dance_More.JPG" alt="Dance More Studio" /></a></div>
         <div class="venue-body">
           <div class="venue-type">Saturday &amp; Sunday Classes</div>
           <h3><a href="https://maps.app.goo.gl/odoecbCgzt5k4g6D9" target="_blank" rel="noopener">Dance More Studio — 2nd Floor</a></h3>
@@ -738,75 +912,253 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- HOTELS -->
-    <div class="section-header" style="margin-bottom:1.5rem;">
-      <span class="section-tag">Stay Close</span>
-      <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;">Recommended <em style="color:var(--gold);font-style:italic;">Hotels</em></h3>
+<!-- CLASS DESCRIPTIONS -->
+<section id="classes">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">What You'll Learn</span>
+      <h2 class="section-title">Class <em>Descriptions</em></h2>
       <div class="section-line"></div>
-      <p class="section-subtitle">All hotels are a short walk from Latin Soul & Dance More Studio — the main weekend venue at 130 P. Trung Phụng.</p>
+      <p class="section-subtitle">Saturday and Sunday classes run across two floors of the same building. Click any class to read the full description.</p>
     </div>
 
-    <div style="overflow-x:auto;">
-      <table style="width:100%;border-collapse:collapse;min-width:560px;">
-        <thead>
-          <tr>
-            <th style="background:var(--red);color:var(--white);font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.85rem 1.1rem;text-align:left;">Hotel</th>
-            <th style="background:var(--red);color:var(--white);font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.85rem 1.1rem;text-align:center;white-space:nowrap;">Distance</th>
-            <th style="background:var(--red-dark);color:var(--white);font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.85rem 1.1rem;text-align:center;">Maps</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
-            <td style="padding:1rem 1.1rem;font-weight:700;color:var(--white);font-size:0.9rem;">Quang Huy Hotel</td>
-            <td style="padding:1rem 1.1rem;text-align:center;color:var(--gold);font-weight:700;font-size:0.85rem;white-space:nowrap;">🚶 2 min</td>
-            <td style="padding:1rem 1.1rem;text-align:center;">
-              <a href="https://maps.app.goo.gl/vWZXrBYASqdzHUTC8" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Google Maps</a>
-              <a href="https://maps.apple.com/?q=Quang+Huy+Hotel+Hanoi&address=B12+Trung+Phung,+Van+Mieu+-+Quoc+Tu+Giam,+Ha+Noi,+Vietnam" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Apple Maps</a>
-            </td>
-          </tr>
-          <tr style="background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.07);">
-            <td style="padding:1rem 1.1rem;font-weight:700;color:var(--white);font-size:0.9rem;">Venus Hotel Khâm Thiên</td>
-            <td style="padding:1rem 1.1rem;text-align:center;color:var(--gold);font-weight:700;font-size:0.85rem;white-space:nowrap;">🚶 5 min</td>
-            <td style="padding:1rem 1.1rem;text-align:center;">
-              <a href="https://maps.app.goo.gl/mtaEdgfaqbNkgBjM7" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Google Maps</a>
-              <a href="https://maps.apple.com/?q=Venus+Hotel+Kham+Thien+Hanoi" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Apple Maps</a>
-            </td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
-            <td style="padding:1rem 1.1rem;font-weight:700;color:var(--white);font-size:0.9rem;">Hotels Van Mieu 2 <span style="font-weight:400;color:var(--text-muted);font-size:0.8rem;">(Vanmieu 2 Hotel)</span></td>
-            <td style="padding:1rem 1.1rem;text-align:center;color:var(--gold);font-weight:700;font-size:0.85rem;white-space:nowrap;">🚶 5 min</td>
-            <td style="padding:1rem 1.1rem;text-align:center;">
-              <a href="https://maps.app.goo.gl/QbQiuSzcWF3Y8SC56" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Google Maps</a>
-              <a href="https://maps.apple.com/?q=Van+Mieu+2+Hotel+Hanoi&address=159+P.+Kham+Thien,+Van+Mieu+-+Quoc+Tu+Giam,+Ha+Noi+116765,+Vietnam" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Apple Maps</a>
-            </td>
-          </tr>
-          <tr style="background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.07);">
-            <td style="padding:1rem 1.1rem;font-weight:700;color:var(--white);font-size:0.9rem;">Sunny Days Hotel</td>
-            <td style="padding:1rem 1.1rem;text-align:center;color:var(--gold);font-weight:700;font-size:0.85rem;white-space:nowrap;">🚶 6 min</td>
-            <td style="padding:1rem 1.1rem;text-align:center;">
-              <a href="https://maps.app.goo.gl/YEgfsTH2QprBwKE37" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Google Maps</a>
-              <a href="https://maps.apple.com/?q=Sunny+Days+Hotel+Hanoi&address=39+P.+Kham+Thien,+Van+Mieu+-+Quoc+Tu+Giam,+Ha+Noi+100000,+Vietnam" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Apple Maps</a>
-            </td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
-            <td style="padding:1rem 1.1rem;font-weight:700;color:var(--white);font-size:0.9rem;">Khách Sạn A83 Xã Đàn</td>
-            <td style="padding:1rem 1.1rem;text-align:center;color:var(--gold);font-weight:700;font-size:0.85rem;white-space:nowrap;">🚶 8 min</td>
-            <td style="padding:1rem 1.1rem;text-align:center;">
-              <a href="https://maps.app.goo.gl/8TCraBW66LeeecZWA" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Google Maps</a>
-              <a href="https://maps.apple.com/?q=Khach+San+A83+Xa+Dan+Hanoi" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Apple Maps</a>
-            </td>
-          </tr>
-          <tr style="background:rgba(255,255,255,0.03);">
-            <td style="padding:1rem 1.1rem;font-weight:700;color:var(--white);font-size:0.9rem;">Saigon Pearl Hotel</td>
-            <td style="padding:1rem 1.1rem;text-align:center;color:var(--gold);font-weight:700;font-size:0.85rem;white-space:nowrap;">🚶 8 min</td>
-            <td style="padding:1rem 1.1rem;text-align:center;">
-              <a href="https://maps.app.goo.gl/mB2zEWKUeYWcLfqHA" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Google Maps</a>
-              <a href="https://maps.apple.com/?q=Saigon+Pearl+Hotel+Hanoi" target="_blank" rel="noopener" style="display:inline-block;margin:0.2rem 0.3rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;border-radius:3px;white-space:nowrap;">Apple Maps</a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- FRIDAY PRE-WEEKEND -->
+    <div class="classes-day-block">
+      <div class="classes-day-header">
+        <div class="classes-day-label">Friday Evening</div>
+        <div class="classes-day-date">January 22, 2027</div>
+      </div>
+      <div style="max-width:600px;">
+        <div class="classes-venue-label">Latin Soul — 7th Floor</div>
+        <div class="class-row">
+          <div class="class-time">7pm – 8pm</div>
+          <div class="class-body">
+            <div class="class-instructor">Dexter Santos · Solo</div>
+            <div class="class-title">Blues Aesthetics: The Pulse</div>
+            <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+            <div class="class-desc">This class will focus on how to apply the aesthetic of the pulse in your body and how to change its movement, shape, and feeling in your dance to create the basis for various Blues idiom dances. This class is designed to make you approach your dancing from an aesthetic perspective instead of learning moves.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SATURDAY -->
+    <div class="classes-day-block">
+      <div class="classes-day-header">
+        <div class="classes-day-label">Saturday — Open to Public</div>
+        <div class="classes-day-date">January 23, 2027</div>
+      </div>
+      <div class="classes-venue-cols">
+        <!-- LEFT: Latin Soul -->
+        <div class="classes-venue-col">
+          <div class="classes-venue-label">Latin Soul — 7th Floor</div>
+
+          <div class="class-row">
+            <div class="class-time">10am – 11am</div>
+            <div class="class-body">
+              <div class="class-instructor">Damon &amp; Kelsy Stone</div>
+              <div class="class-title">What &amp; Why: Matching Idioms to Music</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">Being able to recognize different elements in Blues music can help us determine what subgenres they are and how best to dance to them in an authentic and musically appropriate way. In this class we'll explore what separates one subgenre from another and how those elements drive the various idiom dances.</div>
+            </div>
+          </div>
+
+          <div class="class-break">11am – 11:15am · Class Break</div>
+
+          <div class="class-row">
+            <div class="class-time">11:15am – 12:15pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Damon &amp; Kelsy Stone</div>
+              <div class="class-title">Badass Ballroom</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">The Ballroom Blues dances are some of the most popular in our contemporary scenes but few dancers understand how to embrace the essential Black aesthetic of these Blues dances which prevents them from simply being interpretations of European Ballroom movement and moves. This class will focus on making your Ballroom Blues as Badass as the funkiest Juke Joint dances by focusing on broken lines, ephebism, hotness, coolness, and using multiple rhythms, centers, and pulse.</div>
+            </div>
+          </div>
+
+          <div class="class-break">12:30pm – 1:30pm · Lunch</div>
+
+          <div class="class-row">
+            <div class="class-time">1:30pm – 2:30pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Damon &amp; Kelsy Stone · Lunch &amp; Learn</div>
+              <div class="class-title">Tourist, Guest, or Steward</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">In this discussion we will talk about the different ways we consume, participate, and treasure the art of Blues Dance and Music.</div>
+            </div>
+          </div>
+
+          <div class="class-row">
+            <div class="class-time">2:30pm – 3:30pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Damon &amp; Kelsy Stone</div>
+              <div class="class-title">Rhythm Nation: Let the Music Move You</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">Understanding how the cultural expression of African-Americans translated into both music and movement allows us to take our own ideas and thoughts and translate them in a way that is both authentic to ourselves AND to Blues.</div>
+            </div>
+          </div>
+
+          <div class="class-break">3:30pm – 3:45pm · Class Break</div>
+
+          <div class="class-row">
+            <div class="class-time">3:45pm – 4:45pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Damon &amp; Kelsy Stone</div>
+              <div class="class-title">Follow the Follower</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">African-American dances are characterized by many things, but two of the most important are improvisation and cooperation. These come to play in Blues through riffin' — the ability to improvise not just on the music but on the steps and movement of your partner — and through inclusion, the ability to adapt your ideas and your movement so they include the ideas and movement of your partner. When executed at the highest level, ideas and moves are shared, suggested, and embraced so seamlessly that where an idea came from is not only not important, but impossible to discern.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Dance More Studio -->
+        <div class="classes-venue-col">
+          <div class="classes-venue-label">Dance More Studio — 2nd Floor</div>
+
+          <div class="class-row">
+            <div class="class-time">10am – 11am</div>
+            <div class="class-body">
+              <div class="class-instructor">Dexter Santos &amp; Annie Luo</div>
+              <div class="class-title">The Jook Joint</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">Learn about the factors and the values that shaped dancing to rhythmic, jook joint-style music. We'll also cover the necessary techniques for dancing in jook joint spaces such as dancing in close embrace and changing positions/connections, turns, as well as moving within our spatial boundaries. We'll also cover Blues idiom dances such as the Slow Drag, Shake n' Bake, and the Grind.</div>
+            </div>
+          </div>
+
+          <div class="class-break">11am – 11:15am · Class Break</div>
+
+          <div class="class-row">
+            <div class="class-time">11:15am – 12:15pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Dexter Santos · Solo</div>
+              <div class="class-title">Blues Aesthetics: Polyrhythmic &amp; Polycentric Movement</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">As an expression of the rhythm, the pulse moves around in different centers in the body, in response to what is present in the music. This class will explore ways to apply the polycentric and polyrhythmic aesthetic as well as effectively maintaining and coordinating it with our overall movement. We'll also cover how to apply textures and accents to have our pulse relate to what we hear in the music.</div>
+            </div>
+          </div>
+
+          <div class="class-break">12:30pm – 1:30pm · Lunch</div>
+
+          <div class="class-row">
+            <div class="class-time">2:30pm – 3:30pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Dexter Santos &amp; Annie Luo</div>
+              <div class="class-title">Phrase &amp; Praise: The Tradition of Call &amp; Response</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">This class is designed to encourage a conversation between partners, inspired by the phrasing in the music that provides the structure for the conversation. We'll then work on a collaborative approach to our dance by learning how we listen and "give praise" to each other. The result? A great dance that has elements of "call &amp; response" and "riffin'", traditions within the Black-American dances.</div>
+            </div>
+          </div>
+
+          <div class="class-break">3:30pm – 3:45pm · Class Break</div>
+
+          <div class="class-row">
+            <div class="class-time">3:45pm – 4:45pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Dexter Santos &amp; Annie Luo</div>
+              <div class="class-title">The Thoughtful Leader &amp; The Expressive Follow: Conversations in Dance</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">In Blues dance, we want to open our dancing to moments of improvisation, creativity, and inspiration in response to each other and in the music. Beyond the lead and follow dynamic, we always want to allow room for spontaneity, surprise, expression, and adjustment to what our partners are doing. In this class, we'll explore how leads can be more open and thoughtful and how follows can be more expressive and intentional in sharing and creating an improvisational dance!</div>
+            </div>
+          </div>
+
+          <div class="class-break">8pm – 8:30pm · Beginner Blues Lesson (General Public)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUNDAY -->
+    <div class="classes-day-block">
+      <div class="classes-day-header">
+        <div class="classes-day-label">Sunday</div>
+        <div class="classes-day-date">January 24, 2027</div>
+      </div>
+      <div class="classes-venue-cols">
+        <!-- LEFT: Latin Soul -->
+        <div class="classes-venue-col">
+          <div class="classes-venue-label">Latin Soul — 7th Floor</div>
+
+          <div class="class-row">
+            <div class="class-time">11am – 12pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Damon &amp; Kelsy Stone</div>
+              <div class="class-title">Decolonizing Our Dance</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">Art is always created within context. In this class we will learn about the contextual creation of Blues music and dances by Black Americans. We'll compare and contrast different aesthetic choices made by dancers, and work on ways to dance Blues appreciatively, not appropriately.</div>
+            </div>
+          </div>
+
+          <div class="class-break">12pm – 1pm · Lunch</div>
+
+          <div class="class-row">
+            <div class="class-time">2pm – 3pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Damon &amp; Kelsy Stone</div>
+              <div class="class-title">The Juke Joint Blues Challenge</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">This class will be taught using a variation of Black American cultural social instruction. We'll demonstrate an idiom of Juke Joint Blues dance or a specific move or movement and through observation and knowledge of the Blues aesthetic you'll recreate the dance style or a variation of the move. We'll provide additional insight and correction as needed to ensure the major concepts and important techniques are understood.</div>
+            </div>
+          </div>
+
+          <div class="class-row">
+            <div class="class-time">3pm – 4pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Damon &amp; Kelsy Stone</div>
+              <div class="class-title">Hustle &amp; Flow: Using Tempo to Express the Music</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">There are a large number of ways to express musicality in Blues dancing, but one which our contemporary scene frequently forgets is changing the tempo of our movement to convey emotion and to provide a compliment or contrast to our dance and to the music. In this class we'll focus on how to provide texture and emphasis using this element of the Blues aesthetic.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Dance More Studio -->
+        <div class="classes-venue-col">
+          <div class="classes-venue-label">Dance More Studio — 2nd Floor</div>
+
+          <div class="class-row">
+            <div class="class-time">11am – 12pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Dexter Santos · Solo</div>
+              <div class="class-title">Blues Aesthetics: Asymmetry</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">Change the look of your dance with asymmetry! Part of the aesthetic of Blues dancing is in its asymmetry, giving the dance a dynamic and complex look and feel. Apply segmentation of your body parts and angularity while examining how we balance asymmetry in our movement. We'll use the idea of spatial quadrants to create your movements and push the dynamic quality of your dancing!</div>
+            </div>
+          </div>
+
+          <div class="class-break">12pm – 1pm · Lunch</div>
+
+          <div class="class-row">
+            <div class="class-time">1pm – 2pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Dexter Santos &amp; Annie Luo · Lunch &amp; Learn</div>
+              <div class="class-title">Tactics to Improve Your Blues Dancing</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">With their combined years of knowledge and experience teaching and dancing in different communities around the world, Dexter and Annie will share ideas, approaches, and good practices on how to improve your dancing.</div>
+            </div>
+          </div>
+
+          <div class="class-row">
+            <div class="class-time">2pm – 3pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Dexter Santos &amp; Annie Luo</div>
+              <div class="class-title">Blues Aesthetics: Lag &amp; Drag</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">"Behind the beat" shapes how dancers relate to their own bodies, their partners, and the music itself. But how do you do it? In this class, we'll explore lag and drag not as isolated techniques or stylizations, but as ways of organizing movement, timing, resistance, and responsiveness throughout the dance. Learning how to apply these concepts first to your response to the music, then to your own body and finally to your connection with your partner, will help you create a Blues dance that feels grounded, elastic, and alive rather than mechanical.</div>
+            </div>
+          </div>
+
+          <div class="class-row">
+            <div class="class-time">3pm – 4pm</div>
+            <div class="class-body">
+              <div class="class-instructor">Dexter Santos &amp; Annie Luo</div>
+              <div class="class-title">When the Lights Are Low &amp; the Music Is Slow: Slow Dancing to Blues</div>
+              <button class="class-toggle" onclick="toggleClass(this)">Read description ↓</button>
+              <div class="class-desc">Explore how to dance to slow Blues and Jazz music in close embrace. Exploring the finer points of a comfortable close embrace and a few Blues dances that work well in this environment. We'll also learn how we can adjust our movements for comfort with our partner without losing the Blues aesthetic, how to allow improvisation, and how we can enjoy a simpler but deeper and connected dance.</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -936,6 +1288,11 @@
     const nav = document.getElementById('nav');
     if (!nav.contains(e.target)) closeMobileMenu();
   });
+  function toggleClass(btn) {
+    const desc = btn.nextElementSibling;
+    desc.classList.toggle('open');
+    btn.textContent = desc.classList.contains('open') ? 'Hide description ↑' : 'Read description ↓';
+  }
   function toggleBio(id, btn) {
     const bio = document.getElementById(id);
     bio.classList.toggle('expanded');
